@@ -68,23 +68,23 @@
     .client-list{display:grid;gap:28px}
     .client-card{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-width:0;overflow:hidden;border:1px solid rgba(37,99,235,.1);border-radius:var(--radius-lg);background:var(--bg-card);box-shadow:var(--shadow-sm);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
     .client-card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.22);box-shadow:var(--shadow-md)}
-    .site-preview{position:relative;display:flex;min-height:320px;align-items:center;justify-content:center;overflow:hidden;padding:32px;background:linear-gradient(145deg,#0a1628,#102b50);color:#fff}
-    .site-preview::before{position:absolute;inset:0;content:"";background:radial-gradient(circle at 75% 26%,rgba(14,165,233,.28),transparent 38%),linear-gradient(135deg,transparent 55%,rgba(37,99,235,.22))}
-    .site-preview.smc{background:linear-gradient(145deg,#10251f,#174b40)}
-    .site-preview.smc::before{background:radial-gradient(circle at 78% 24%,rgba(45,212,191,.2),transparent 38%),linear-gradient(135deg,transparent 55%,rgba(16,185,129,.2))}
-    .preview-window{position:relative;z-index:1;width:min(100%,390px);overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(5,15,30,.76);box-shadow:0 18px 48px rgba(0,0,0,.28)}
-    .preview-bar{display:flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05)}
-    .preview-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
-    .preview-content{padding:24px}
-    .preview-kicker{display:flex;align-items:center;gap:8px;margin-bottom:18px;color:#a5c9ff;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-    .smc .preview-kicker{color:#8ce4cf}
-    .preview-mark{display:grid;width:35px;height:35px;place-items:center;border:1px solid rgba(147,197,253,.3);border-radius:10px;background:rgba(37,99,235,.16);color:#bfdbfe;font-size:17px}
-    .smc .preview-mark{border-color:rgba(110,231,183,.3);background:rgba(16,185,129,.14);color:#a7f3d0}
-    .preview-content strong{display:block;margin-bottom:8px;font-size:clamp(1.15rem,2vw,1.55rem);font-weight:800;line-height:1.2}
-    .preview-content p{margin-bottom:18px;color:#a6b5c8;font-size:12px;line-height:1.6}
-    .preview-chips{display:flex;flex-wrap:wrap;gap:7px}
-    .preview-chips span{padding:5px 9px;border:1px solid rgba(255,255,255,.14);border-radius:30px;background:rgba(255,255,255,.06);color:#dbeafe;font-size:10px;font-weight:600}
-    .smc .preview-chips span{color:#d1fae5}
+    .site-preview{position:relative;display:flex;min-height:320px;align-items:center;justify-content:center;overflow:hidden;padding:0;background:#0a1628}
+    .client-carousel{position:relative;width:100%;min-width:0}
+    .carousel-viewport{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#0a1628;touch-action:pan-y}
+    .carousel-slide{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;transition:opacity .3s ease}
+    .carousel-slide.is-active{z-index:1;opacity:1;pointer-events:auto}
+    .carousel-slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+    .carousel-arrow{position:absolute;top:50%;z-index:2;display:grid;width:38px;height:38px;place-items:center;transform:translateY(-50%);border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(15,23,42,.72);color:#fff;font-size:14px;cursor:pointer;transition:background .2s ease,transform .2s ease}
+    .carousel-arrow:hover{background:rgba(15,23,42,.95)}
+    .carousel-arrow:focus-visible,.carousel-dot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .carousel-prev{left:12px}
+    .carousel-next{right:12px}
+    .carousel-dots{position:absolute;bottom:12px;left:50%;z-index:2;display:flex;align-items:center;gap:2px;transform:translateX(-50%);padding:3px 8px;border:1px solid rgba(255,255,255,.25);border-radius:30px;background:rgba(15,23,42,.72)}
+    .carousel-dot{display:grid;width:24px;height:24px;place-items:center;border:0;background:transparent;cursor:pointer}
+    .carousel-dot::before{width:7px;height:7px;border-radius:50%;background:#cbd5e1;content:"";transition:width .2s ease,background .2s ease}
+    .carousel-dot[aria-pressed="true"]::before{width:16px;border-radius:8px;background:#fff}
+    .client-carousel:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .card-content{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,48px)}
     .client-industry{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;margin-bottom:16px;padding:6px 11px;border:1px solid rgba(37,99,235,.15);border-radius:50px;background:rgba(37,99,235,.06);color:var(--blue);font-size:11px;font-weight:700}
     .card-content h3{margin-bottom:10px;font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
@@ -109,8 +109,8 @@
     .footer-bottom p{color:#475569;font-size:12px}
     .fb-links{display:flex;flex-wrap:wrap;gap:18px}
     @media(max-width:1050px){.hamburger{display:flex}.nav-links{position:absolute;top:var(--nav-h);left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:2px;padding:14px 20px 20px;border-bottom:1px solid rgba(29,78,216,.1);background:rgba(250,252,255,.98);backdrop-filter:blur(24px)}.nav-links.open{display:flex}.nav-links li{width:100%}.nav-links a{width:100%;padding:10px 14px;font-size:14px}.nav-dropdown{position:static}.nav-dropdown>a{justify-content:space-between}.dd-chevron{font-size:11px}.dropdown-menu{position:static;transform:none;min-width:0;margin:4px 0 6px;padding:6px;border-radius:10px;background:rgba(37,99,235,.03);box-shadow:none;opacity:0;max-height:0;overflow:hidden;pointer-events:none;transition:opacity .3s ease,max-height .35s ease}.nav-dropdown.dd-open .dropdown-menu{transform:none;opacity:1;max-height:600px;pointer-events:auto}.dd-item{white-space:normal}}
-    @media(max-width:760px){#hero{padding:125px 20px 68px}.clients-section{padding:62px 20px 72px}.client-card{grid-template-columns:1fr}.site-preview{min-height:280px}.card-content{padding:28px}.footer-grid{grid-template-columns:1fr 1fr;gap:32px}.ft-brand{grid-column:1/-1}}
-    @media(max-width:520px){.container,.nav-inner{padding-right:18px;padding-left:18px}.nav-logo-img{width:42px;height:42px}.hero-sub{font-size:15px}.site-preview{min-height:250px;padding:22px}.preview-content{padding:20px}.feature-list{grid-template-columns:1fr}.card-content{padding:24px 20px}.live-link{width:100%}.footer-grid{grid-template-columns:1fr}.ft-brand{grid-column:auto}.footer-bottom{flex-direction:column;text-align:center}.fb-links{justify-content:center}}
+    @media(max-width:760px){#hero{padding:125px 20px 68px}.clients-section{padding:62px 20px 72px}.client-card{grid-template-columns:1fr}.site-preview{min-height:0;aspect-ratio:16/10}.card-content{padding:28px}.footer-grid{grid-template-columns:1fr 1fr;gap:32px}.ft-brand{grid-column:1/-1}}
+    @media(max-width:520px){.container,.nav-inner{padding-right:18px;padding-left:18px}.nav-logo-img{width:42px;height:42px}.hero-sub{font-size:15px}.feature-list{grid-template-columns:1fr}.card-content{padding:24px 20px}.live-link{width:100%}.footer-grid{grid-template-columns:1fr}.ft-brand{grid-column:auto}.footer-bottom{flex-direction:column;text-align:center}.fb-links{justify-content:center}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -172,15 +172,31 @@
       </div>
       <div class="client-list">
         <article class="client-card">
-          <div class="site-preview" aria-label="Branded placeholder preview for the Texas Land Cruisers website">
-            <div class="preview-window">
-              <div class="preview-bar" aria-hidden="true"><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span></div>
-              <div class="preview-content">
-                <div class="preview-kicker"><span class="preview-mark"><i class="fas fa-truck-pickup" aria-hidden="true"></i></span> Texas Land Cruisers</div>
-                <strong>Find your next Cruiser</strong>
-                <p>Inventory, sourcing, restorations, and ways to make a rig your own.</p>
-                <div class="preview-chips"><span>Inventory</span><span>Restoration</span><span>Design Now</span></div>
+          <div class="site-preview">
+            <div class="client-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Texas Land Cruisers website screenshots" tabindex="0">
+              <div class="carousel-viewport" data-carousel-viewport>
+                <div class="carousel-slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 of 4: Homepage" aria-hidden="false">
+                  <img src="Images/clients/texas-land-cruisers.png" alt="Texas Land Cruisers homepage with its logo, navigation, and landscape video hero." width="1440" height="900" />
+                </div>
+                <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 of 4: Vehicle inventory" aria-hidden="true">
+                  <img src="Images/clients/texas-inventory.png" alt="Texas Land Cruisers inventory page listing Land Rover Defender and Land Cruiser vehicles." width="1440" height="900" />
+                </div>
+                <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 of 4: Defender 110 details" aria-hidden="true">
+                  <img src="Images/clients/texas-defender-110-detail.png" alt="Texas Land Cruisers Defender 110 detail page with vehicle photographs and listing information." width="1440" height="900" />
+                </div>
+                <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 of 4: Maintenance and restoration" aria-hidden="true">
+                  <img src="Images/clients/texas-restoration-services.png" alt="Texas Land Cruisers Maintenance and Restoration page describing restoration work." width="1440" height="900" />
+                </div>
               </div>
+              <button class="carousel-arrow carousel-prev" type="button" data-carousel-prev aria-label="Previous Texas Land Cruisers screenshot"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+              <button class="carousel-arrow carousel-next" type="button" data-carousel-next aria-label="Next Texas Land Cruisers screenshot"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+              <div class="carousel-dots" role="group" aria-label="Choose a Texas Land Cruisers screenshot">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show Texas Land Cruisers homepage screenshot" aria-pressed="true"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show Texas Land Cruisers inventory screenshot" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show Texas Land Cruisers Defender 110 screenshot" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show Texas Land Cruisers restoration screenshot" aria-pressed="false"></button>
+              </div>
+              <span class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true">Homepage, slide 1 of 4</span>
             </div>
           </div>
           <div class="card-content">
@@ -199,15 +215,31 @@
         </article>
 
         <article class="client-card">
-          <div class="site-preview smc" aria-label="Branded placeholder preview for the SMC Safari website">
-            <div class="preview-window">
-              <div class="preview-bar" aria-hidden="true"><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span></div>
-              <div class="preview-content">
-                <div class="preview-kicker"><span class="preview-mark"><i class="fas fa-mountain-sun" aria-hidden="true"></i></span> SMC Safari</div>
-                <strong>Built for your truck</strong>
-                <p>Explore cattle rails, find a fit, and configure an outfit for your rig.</p>
-                <div class="preview-chips"><span>Find Your Fit</span><span>Outfit Your Rails</span><span>Gallery</span></div>
+          <div class="site-preview">
+            <div class="client-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="SMC Safari website screenshots" tabindex="0">
+              <div class="carousel-viewport" data-carousel-viewport>
+                <div class="carousel-slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 of 4: Homepage" aria-hidden="false">
+                  <img src="Images/clients/smc-safari.png" alt="SMC Safari homepage with its logo, navigation, and truck cattle-rail hero image." width="1440" height="900" />
+                </div>
+                <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 of 4: Cup Holder product page" aria-hidden="true">
+                  <img src="Images/clients/smc-cup-holder-product.png" alt="SMC Safari Cup Holder product page displaying the accessory, price, and product details." width="1440" height="900" />
+                </div>
+                <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 of 4: Outfit Your Rails" aria-hidden="true">
+                  <img src="Images/clients/smc-outfit-your-rails.png" alt="SMC Safari Outfit Your Rails page with its cattle-rail product and vehicle configuration options." width="1440" height="900" />
+                </div>
+                <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 of 4: Custom builds" aria-hidden="true">
+                  <img src="Images/clients/smc-custom-builds.png" alt="SMC Safari Custom Builds page with examples of custom cattle-rail builds." width="1440" height="900" />
+                </div>
               </div>
+              <button class="carousel-arrow carousel-prev" type="button" data-carousel-prev aria-label="Previous SMC Safari screenshot"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+              <button class="carousel-arrow carousel-next" type="button" data-carousel-next aria-label="Next SMC Safari screenshot"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+              <div class="carousel-dots" role="group" aria-label="Choose an SMC Safari screenshot">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show SMC Safari homepage screenshot" aria-pressed="true"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show SMC Safari Cup Holder product screenshot" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show SMC Safari Outfit Your Rails screenshot" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show SMC Safari Custom Builds screenshot" aria-pressed="false"></button>
+              </div>
+              <span class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true">Homepage, slide 1 of 4</span>
             </div>
           </div>
           <div class="card-content">
@@ -280,6 +312,115 @@
   document.addEventListener('click', event => {
     const dropdown = document.getElementById('servicesDropdown');
     if (dropdown && !dropdown.contains(event.target)) dropdown.classList.remove('dd-open');
+  });
+
+  document.querySelectorAll('[data-carousel]').forEach(carousel => {
+    const slides = [...carousel.querySelectorAll('[data-carousel-slide]')];
+    const dots = [...carousel.querySelectorAll('[data-carousel-dot]')];
+    const status = carousel.querySelector('[data-carousel-status]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeIndex = 0;
+    let timer = null;
+    let isVisible = false;
+    let isHovered = false;
+    let isFocused = false;
+    let touchStartX = null;
+
+    const updateAutoplay = () => {
+      window.clearInterval(timer);
+      timer = null;
+      if (!reduceMotion.matches && isVisible && !isHovered && !isFocused) {
+        timer = window.setInterval(() => showSlide(activeIndex + 1), 4000);
+      }
+    };
+
+    const showSlide = (index, announce = false) => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === activeIndex;
+        slide.classList.toggle('is-active', isActive);
+        slide.setAttribute('aria-hidden', String(!isActive));
+        dots[slideIndex].setAttribute('aria-pressed', String(isActive));
+      });
+      if (announce) status.textContent = `${slides[activeIndex].getAttribute('aria-label')}`;
+    };
+
+    carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => showSlide(activeIndex - 1, true));
+    carousel.querySelector('[data-carousel-next]').addEventListener('click', () => showSlide(activeIndex + 1, true));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index, true)));
+
+    carousel.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showSlide(activeIndex - 1, true);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showSlide(activeIndex + 1, true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        showSlide(0, true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        showSlide(slides.length - 1, true);
+      }
+    });
+
+    carousel.addEventListener('mouseenter', () => {
+      isHovered = true;
+      updateAutoplay();
+    });
+    carousel.addEventListener('mouseleave', () => {
+      isHovered = false;
+      updateAutoplay();
+    });
+    carousel.addEventListener('focusin', () => {
+      isFocused = true;
+      updateAutoplay();
+    });
+    carousel.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        isFocused = carousel.contains(document.activeElement);
+        updateAutoplay();
+      }, 0);
+    });
+
+    const viewport = carousel.querySelector('[data-carousel-viewport]');
+    viewport.addEventListener('touchstart', event => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    viewport.addEventListener('touchend', event => {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) > 40) showSlide(activeIndex + (distance < 0 ? 1 : -1), true);
+    }, { passive: true });
+    viewport.addEventListener('touchcancel', () => {
+      touchStartX = null;
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+        updateAutoplay();
+      }, { threshold: 0.1 });
+      observer.observe(carousel);
+    } else {
+      const checkVisibility = () => {
+        const rect = carousel.getBoundingClientRect();
+        isVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+        updateAutoplay();
+      };
+      window.addEventListener('scroll', checkVisibility, { passive: true });
+      window.addEventListener('resize', checkVisibility);
+      checkVisibility();
+    }
+
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener('change', updateAutoplay);
+    } else {
+      reduceMotion.addListener(updateAutoplay);
+    }
   });
 </script>
 </body>
