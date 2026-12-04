@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supra Hisaab - Guide / गाइड</title>
+<style>
+  :root { --ink:#1c2733; --muted:#5b6b7b; --line:#d9e1e8; --brand:#0a6fb3; --tip:#eef7ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI","Nirmala UI",system-ui,sans-serif; color:var(--ink); line-height:1.6; background:#fff; }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 20px 60px; }
+  header { text-align:center; border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:18px; }
+  header img { width:110px; height:110px; }
+  header h1 { margin:6px 0 2px; font-size:28px; }
+  header .tag { color:var(--muted); margin:0; }
+  .bar { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px; }
+  .bar button { font:inherit; padding:8px 18px; border:1px solid var(--brand); background:#fff; color:var(--brand); border-radius:6px; cursor:pointer; }
+  .bar button.on { background:var(--brand); color:#fff; }
+  h2 { font-size:22px; margin:34px 0 8px; padding-bottom:6px; border-bottom:2px solid var(--brand); }
+  h3 { font-size:17px; margin:22px 0 4px; }
+  p, li { font-size:15.5px; }
+  ul, ol { padding-left:22px; margin:6px 0; }
+  li { margin:3px 0; }
+  code { background:#f2f5f8; padding:1px 6px; border-radius:4px; font-size:14px; }
+  .tip { background:var(--tip); border-left:4px solid var(--brand); padding:8px 12px; margin:10px 0; border-radius:4px; }
+  .langhead { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:40px 0 0; }
+  footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:14px; }
+  body.only-en .hi, body.only-hi .en { display:none; }
+  @media print { .bar { display:none; } h2 { page-break-after:avoid; } .wrap { padding:0; } }
+</style>
+</head>
+<body class="both">
+<div class="wrap">
+<header>
+  <img alt="Supra Hisaab" src="data:image/png;base64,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">
+  <h1>Supra Hisaab</h1>
+  <p class="tag">Billing, stock and accounts for your mobile shop</p>
+  <p class="tag">Guide / गाइड &nbsp;|&nbsp; English and हिन्दी</p>
+  <div class="bar">
+    <button id="b-both" class="on" onclick="setLang('both')">English + हिन्दी</button>
+    <button id="b-en" onclick="setLang('only-en')">English</button>
+    <button id="b-hi" onclick="setLang('only-hi')">हिन्दी</button>
+    <button onclick="window.print()">Print / प्रिंट</button>
+  </div>
+</header>
+
+<section class="en" lang="en">
+<p class="langhead">English</p>
+
+<h2>Part 1: Installing Supra Hisaab</h2>
+
+<h3>What you need</h3>
+<ul>
+<li>A Windows 10 or Windows 11 (64-bit) computer.</li>
+<li>About 1 GB of free disk space, plus space for backups.</li>
+<li>Internet only for the first downloads (SQL Server Express) and for WhatsApp or email.</li>
+<li>A Windows user with Administrator rights.</li>
+</ul>
+
+<h3>Step 1: Install SQL Server Express (once on each computer)</h3>
+<p>Skip this step if SQL Server is already installed.</p>
+<ol>
+<li>From the Microsoft website, download <b>SQL Server 2022 Express</b> (it is free).</li>
+<li>Open it and choose <b>Basic</b>.</li>
+<li>Wait until it says the installation has completed successfully, then close it.</li>
+</ol>
+<div class="tip">Tip: install SQL Server using the same Windows user that will use the app (an Administrator). That user then gets the permission automatically.</div>
+
+<h3>Step 2: Install Supra Hisaab</h3>
+<p>Double-click <b>Supra-Hisaab-Setup</b>, click <b>Next</b>, keep "Create a desktop shortcut" ticked, and click <b>Install</b>. If the invoice viewer (WebView2) is missing, it is installed automatically.</p>
+
+<h3>Step 3: Open it for the first time</h3>
+<p>Open Supra Hisaab. The <b>Shop Setup</b> form appears. Fill in the shop name, phone, address, your name, a username and a password (at least 6 characters), then click <b>Save and continue</b>. Write the username and password down in a safe place.</p>
+
+<h3>Step 4: License</h3>
+<p>You get a free 30-day trial. After that you need a license. Click <b>License</b> in the left menu, then <b>Request license on WhatsApp</b>. A message with your shop name and Machine ID is already filled in, so just send it. Supra Origin AI will send you a license key. Paste it in <b>License key</b> and click <b>Activate</b>.</p>
+<div class="tip">If Windows is reinstalled or the computer is changed, the Machine ID changes and a new key is needed.</div>
+
+<h3>Step 5: Make your data safe</h3>
+<p>Open <b>Backup &amp; Restore</b>. Next to <b>Extra copy folder (optional)</b> click <b>Choose...</b> and pick a USB drive or a OneDrive / Google Drive folder. Then click <b>Back Up Now</b>. Do this at the end of every day.</p>
+
+<h3>Step 6: Shop settings</h3>
+<p>Open <b>Settings</b>. Add your logo, invoice prefix, paper size (A4 or thermal) and invoice footer. Click <b>Preview sample invoice</b> to check it, then <b>Save</b>.</p>
+
+<h3>Step 7: Enter your starting data</h3>
+<p>Fill these in order: <b>Categories</b>, then <b>Products</b> (+ New Product), then <b>Opening Stock</b> (quantity and cost of each product), then <b>Suppliers</b> (enter any old amount you owe as the opening balance), then <b>Customers</b> (enter any old udhaar as the previous balance).</p>
+
+<h3>Updating and removing</h3>
+<ul>
+<li><b>Update:</b> run the new Setup file over the old one. Your data is not touched. Take a backup first.</li>
+<li><b>Remove:</b> Windows Settings, Apps, Supra Hisaab, Uninstall. Your data stays safe in SQL Server and your backups stay in <code>C:\ProgramData\MobileShop\Backups</code>. They are not deleted.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><b>"The program cannot reach the database":</b> SQL Server is stopped. Press the Windows key, type <i>Services</i> and open it. Find <i>SQL Server (SQLEXPRESS)</i>, right-click it and choose <b>Start</b>. Or restart the computer, wait one minute, and click <b>Yes</b> in the message.</li>
+<li><b>Invoice does not open, or "WebView2 missing":</b> install the Microsoft Edge WebView2 Runtime from the Microsoft website, or run Setup again.</li>
+<li><b>"Not allowed to log in" or "create the database":</b> open the app with the Windows user who installed SQL Server.</li>
+<li><b>Power cut or the app closed suddenly:</b> a notice appears the next time. Check your last bill and take a backup.</li>
+<li>For anything else, message us on WhatsApp.</li>
+</ul>
+
+<h2>Part 2: Using Supra Hisaab</h2>
+
+<h3>The left menu</h3>
+<p><b>Dashboard</b> (today's summary), <b>Products</b>, <b>Categories</b>, <b>Suppliers</b>, <b>Purchases</b>, <b>Customers</b>, <b>Sales / Billing</b>, <b>Stock Ledger</b>, <b>Opening Stock</b>, <b>Reports</b>, <b>Backup &amp; Restore</b>, <b>License</b>, <b>Settings</b>, and <b>About &amp; Support</b> at the bottom.</p>
+
+<h3>1. Make a bill</h3>
+<p>Go to <b>Sales / Billing</b> and click <b>+ New Sale</b> (or use <b>+ New Sale</b> on the Dashboard). In <b>Add product</b> type the name and press Enter. Change <b>Qty</b> or <b>Price</b> if needed, and add a <b>Discount</b>. Choose the customer. To give credit (udhaar) you must choose a named customer (use <b>+ New customer</b> if new); credit cannot be given to a walk-in customer. Enter the money received in <b>Paid now</b> and the <b>Payment method</b> (Cash, UPI and so on). Whatever is left becomes the <b>Balance due</b>. Click <b>Save Sale</b>. The invoice number is made automatically and the invoice opens for <b>Print / PDF</b> or WhatsApp.</p>
+<ul>
+<li>If you sell below the cost price, a warning appears.</li>
+<li>For repair or labour charges, add a service item (for example "Screen change labour") in the same bill.</li>
+</ul>
+
+<h3>2. Collect old udhaar</h3>
+<p><b>Customers</b>, select the customer, click <b>Receive Payment</b>. <b>Receive full due</b> fills in the whole amount. <b>Ledger</b> shows the full account of that customer.</p>
+
+<h3>3. Customer returns goods</h3>
+<p><b>Sales / Billing</b>, select the bill, <b>View Details</b>, then <b>Return Items</b>. Choose the quantity, whether the goods are Good or Damaged, and whether to refund the money or reduce the due.</p>
+
+<h3>4. If you make a mistake</h3>
+<ul>
+<li>Wrong bill: <b>Edit Sale</b> (a reason is required, and the old bill is kept in the history).</li>
+<li>Wrong return: <b>Cancel Return</b>.</li>
+<li>Whole bill wrong: <b>Cancel Sale</b> (not possible while the bill has a return that is still active).</li>
+<li>Nothing is ever deleted. Everything stays in the history and in the Audit log.</li>
+</ul>
+
+<h3>5. Buy stock from a supplier</h3>
+<p><b>Purchases</b>, <b>+ New Purchase</b>. Choose the supplier, add the products with <b>Qty</b> and <b>Unit cost</b>, add a discount, then <b>Paid now</b> or <b>Mark fully paid</b>, and <b>Save Purchase</b>. To pay later: <b>Suppliers</b>, select the supplier, <b>Make Payment</b> (<b>Pay full due</b> fills in the whole amount). To send goods back, open the purchase and click <b>Return to Supplier</b>.</p>
+
+<h3>6. Products</h3>
+<p><b>Products</b>, <b>+ New Product</b>. For repair or labour (something with no stock) tick <b>This is a service / labour charge</b>. <b>Deactivate</b> hides a product from billing without losing its history.</p>
+
+<h3>7. Check stock</h3>
+<p><b>Stock Ledger</b>, select a product to see every movement. If the count is wrong, click <b>Adjust Stock</b> and write the reason.</p>
+
+<h3>8. Dashboard and reports</h3>
+<p>The <b>Dashboard</b> shows net sales, estimated gross profit, money received, stock value, low stock, what customers owe you and what you owe suppliers. Double-click a recent bill to open it. In <b>Reports</b> choose a report (Sales, Purchases, Gross profit, Stock, Customer dues, Supplier dues, Audit log), choose the period, and use <b>Export to Excel (CSV)</b> to open it in Excel.</p>
+
+<h3>9. Audit log</h3>
+<p><b>Reports</b>, then <b>Audit log</b> shows who did what and when. It cannot be changed or deleted.</p>
+
+<h3>10. End of the day</h3>
+<ol>
+<li>Check the Dashboard figures against your cash.</li>
+<li>Open <b>Backup &amp; Restore</b> and click <b>Back Up Now</b>.</li>
+<li>Keep the copy on the USB drive or Drive folder. If no backup was taken for 7 days, the app reminds you when it opens.</li>
+</ol>
+
+<h3>11. License</h3>
+<p>The trial lasts 30 days, and the <b>License</b> menu shows the days left. Renew before it ends by messaging us on WhatsApp. After it ends you can keep working for 15 more days (with a warning). After that the app becomes <b>view-only</b>: you can see your data and take backups, but you cannot make new bills.</p>
+
+<h3>12. Restore</h3>
+<p>Only the Owner can restore. A restore replaces all current data with the data in the backup file (a safety backup of the current data is taken first). Please ask us before you use it.</p>
+
+<h3>Good habits</h3>
+<ul>
+<li>Do not switch off the computer while a bill is being saved.</li>
+<li>Use Cancel or Return instead of deleting.</li>
+<li>Take a backup every day.</li>
+<li>Keep your username and password safe.</li>
+<li>Before reinstalling Windows, take a backup and arrange a new license key.</li>
+</ul>
+
+</section>
+
+<section class="hi" lang="hi">
+<p class="langhead">हिन्दी</p>
+
+<h2>भाग 1: Supra Hisaab इंस्टॉल करना</h2>
+
+<h3>क्या चाहिए</h3>
+<ul>
+<li>Windows 10 या Windows 11 (64-bit) कंप्यूटर।</li>
+<li>लगभग 1 GB खाली जगह, और बैकअप के लिए अलग से जगह।</li>
+<li>इंटरनेट सिर्फ़ पहली बार के डाउनलोड (SQL Server Express) और WhatsApp या ईमेल के लिए।</li>
+<li>Administrator अधिकार वाला Windows यूज़र।</li>
+</ul>
+
+<h3>स्टेप 1: SQL Server Express लगाएं (हर कंप्यूटर पर सिर्फ़ एक बार)</h3>
+<p>अगर SQL Server पहले से लगा है तो यह स्टेप छोड़ दें।</p>
+<ol>
+<li>Microsoft की वेबसाइट से <b>SQL Server 2022 Express</b> डाउनलोड करें (यह फ़्री है)।</li>
+<li>उसे खोलें और <b>Basic</b> चुनें।</li>
+<li>जब तक "installation has completed successfully" न आ जाए, रुकें। फिर उसे बंद करें।</li>
+</ol>
+<div class="tip">सुझाव: SQL Server उसी Windows यूज़र से लगाएं जिससे आप ऐप चलाएंगे (वह Administrator होना चाहिए)। तब उस यूज़र को अपने आप अनुमति मिल जाती है।</div>
+
+<h3>स्टेप 2: Supra Hisaab लगाएं</h3>
+<p><b>Supra-Hisaab-Setup</b> पर डबल-क्लिक करें, <b>Next</b> दबाएं, "Create a desktop shortcut" पर टिक रहने दें और <b>Install</b> दबाएं। अगर Invoice दिखाने वाला WebView2 नहीं है तो वह अपने आप लग जाता है।</p>
+
+<h3>स्टेप 3: पहली बार खोलें</h3>
+<p>Supra Hisaab खोलें। <b>Shop Setup</b> फ़ॉर्म आएगा। दुकान का नाम, फ़ोन, पता, अपना नाम, Username और Password (कम से कम 6 अक्षर) भरें और <b>Save and continue</b> दबाएं। Username और Password किसी सुरक्षित जगह लिख लें।</p>
+
+<h3>स्टेप 4: License</h3>
+<p>शुरू के 30 दिन फ़्री ट्रायल मिलता है। उसके बाद License चाहिए। बाईं तरफ़ <b>License</b> दबाएं, फिर <b>Request license on WhatsApp</b> दबाएं। दुकान का नाम और Machine ID पहले से भरा हुआ संदेश खुलेगा, बस उसे भेज दें। Supra Origin AI आपको License Key भेजेगी। उसे <b>License key</b> में डालकर <b>Activate</b> दबाएं।</p>
+<div class="tip">Windows दोबारा डालने या कंप्यूटर बदलने पर Machine ID बदल जाती है और नई Key लेनी पड़ती है।</div>
+
+<h3>स्टेप 5: अपना डेटा सुरक्षित करें</h3>
+<p><b>Backup &amp; Restore</b> खोलें। <b>Extra copy folder (optional)</b> के आगे <b>Choose...</b> दबाकर USB ड्राइव या OneDrive / Google Drive का फ़ोल्डर चुनें। फिर <b>Back Up Now</b> दबाएं। यह हर दिन दुकान बंद करते समय करें।</p>
+
+<h3>स्टेप 6: दुकान की सेटिंग</h3>
+<p><b>Settings</b> खोलें। अपना लोगो, Invoice prefix, पेपर साइज़ (A4 या Thermal) और Invoice footer भरें। <b>Preview sample invoice</b> से देखकर <b>Save</b> करें।</p>
+
+<h3>स्टेप 7: शुरुआती डेटा भरें</h3>
+<p>इस क्रम में भरें: <b>Categories</b>, फिर <b>Products</b> (+ New Product), फिर <b>Opening Stock</b> (हर product की quantity और cost), फिर <b>Suppliers</b> (जो पुराना पैसा आपको देना है वह Opening balance में), फिर <b>Customers</b> (पुराना उधार Previous balance में)।</p>
+
+<h3>अपडेट करना और हटाना</h3>
+<ul>
+<li><b>अपडेट:</b> नई Setup फ़ाइल को पुराने के ऊपर चला दें। आपके डेटा को कुछ नहीं होता। पहले एक बैकअप ले लें।</li>
+<li><b>हटाना:</b> Windows Settings, Apps, Supra Hisaab, Uninstall। आपका डेटा SQL Server में सुरक्षित रहता है और बैकअप <code>C:\ProgramData\MobileShop\Backups</code> में रहते हैं। ये डिलीट नहीं होते।</li>
+</ul>
+
+<h3>अगर कोई दिक्कत आए</h3>
+<ul>
+<li><b>"The program cannot reach the database":</b> SQL Server बंद है। Windows key दबाकर <i>Services</i> लिखें और खोलें। <i>SQL Server (SQLEXPRESS)</i> पर राइट-क्लिक करके <b>Start</b> दबाएं। या कंप्यूटर रीस्टार्ट करके 1 मिनट रुकें और संदेश में <b>Yes</b> दबाएं।</li>
+<li><b>Invoice नहीं खुलता, या "WebView2 missing":</b> Microsoft की वेबसाइट से Microsoft Edge WebView2 Runtime इंस्टॉल करें, या Setup फिर से चलाएं।</li>
+<li><b>"Not allowed to log in" या "create the database":</b> ऐप को उसी Windows यूज़र से खोलें जिसने SQL Server लगाया था।</li>
+<li><b>बिजली चली जाए या ऐप अचानक बंद हो जाए:</b> अगली बार एक सूचना आएगी। अपना आख़िरी बिल जाँच लें और बैकअप ले लें।</li>
+<li>बाक़ी किसी भी दिक्कत के लिए हमें WhatsApp करें।</li>
+</ul>
+
+<h2>भाग 2: Supra Hisaab चलाना</h2>
+
+<h3>बाईं तरफ़ का मेन्यू</h3>
+<p><b>Dashboard</b> (आज का सारांश), <b>Products</b>, <b>Categories</b>, <b>Suppliers</b>, <b>Purchases</b>, <b>Customers</b>, <b>Sales / Billing</b>, <b>Stock Ledger</b>, <b>Opening Stock</b>, <b>Reports</b>, <b>Backup &amp; Restore</b>, <b>License</b>, <b>Settings</b>, और सबसे नीचे <b>About &amp; Support</b>।</p>
+
+<h3>1. बिल बनाना</h3>
+<p><b>Sales / Billing</b> में जाकर <b>+ New Sale</b> दबाएं (या Dashboard का <b>+ New Sale</b>)। <b>Add product</b> में नाम लिखकर Enter दबाएं। ज़रूरत हो तो <b>Qty</b> या <b>Price</b> बदलें और <b>Discount</b> डालें। ग्राहक चुनें। उधार देना हो तो नाम वाला ग्राहक चुनना ज़रूरी है (नया हो तो <b>+ New customer</b>)। बिना नाम वाले (walk-in) ग्राहक को उधार नहीं दिया जा सकता। <b>Paid now</b> में मिली रकम और <b>Payment method</b> (Cash, UPI आदि) चुनें। जो रकम बचे वह अपने आप <b>Balance due</b> (उधार) बन जाती है। <b>Save Sale</b> दबाएं। बिल नंबर अपने आप बनता है और बिल <b>Print / PDF</b> या WhatsApp के लिए खुल जाता है।</p>
+<ul>
+<li>अगर रेट खरीद के दाम से कम है तो चेतावनी आती है।</li>
+<li>मरम्मत या मज़दूरी (labour) का पैसा उसी बिल में लें। इसके लिए "Screen change labour" जैसा service item बिल में जोड़ें।</li>
+</ul>
+
+<h3>2. पुराना उधार वसूलना</h3>
+<p><b>Customers</b> में ग्राहक चुनें और <b>Receive Payment</b> दबाएं। <b>Receive full due</b> से पूरी बकाया रकम भर जाती है। <b>Ledger</b> में उस ग्राहक का पूरा हिसाब दिखता है।</p>
+
+<h3>3. ग्राहक माल वापस करे</h3>
+<p><b>Sales / Billing</b> में बिल चुनें, <b>View Details</b> दबाएं, फिर <b>Return Items</b>। मात्रा चुनें, माल Good है या Damaged यह चुनें, और पैसा लौटाना है या बकाया घटाना है यह चुनें।</p>
+
+<h3>4. अगर गलती हो जाए</h3>
+<ul>
+<li>गलत बिल: <b>Edit Sale</b> (कारण लिखना ज़रूरी है, और पुराना बिल history में सुरक्षित रहता है)।</li>
+<li>गलत Return: <b>Cancel Return</b>।</li>
+<li>पूरा बिल गलत: <b>Cancel Sale</b> (जब तक बिल पर कोई चालू Return हो, यह नहीं हो सकता)।</li>
+<li>कुछ भी कभी मिटता नहीं। सब कुछ history और Audit log में रहता है।</li>
+</ul>
+
+<h3>5. Supplier से माल खरीदना</h3>
+<p><b>Purchases</b> में <b>+ New Purchase</b> दबाएं। Supplier चुनें, products जोड़ें (<b>Qty</b> और <b>Unit cost</b>), Discount डालें, फिर <b>Paid now</b> या <b>Mark fully paid</b> और <b>Save Purchase</b>। बाद में पैसा देना हो तो <b>Suppliers</b> में Supplier चुनें और <b>Make Payment</b> दबाएं (<b>Pay full due</b> से पूरी रकम भर जाती है)। माल वापस भेजना हो तो Purchase खोलकर <b>Return to Supplier</b> दबाएं।</p>
+
+<h3>6. Products</h3>
+<p><b>Products</b> में <b>+ New Product</b> दबाएं। मरम्मत या मज़दूरी जैसी चीज़ के लिए (जिसका stock नहीं होता) <b>This is a service / labour charge</b> पर टिक करें। <b>Deactivate</b> से product बिलिंग में दिखना बंद हो जाता है, पर उसकी पुरानी history बनी रहती है।</p>
+
+<h3>7. Stock जाँचना</h3>
+<p><b>Stock Ledger</b> में product चुनें, तो उसका हर आना-जाना दिखता है। गिनती में फ़र्क़ हो तो <b>Adjust Stock</b> दबाएं और कारण लिखें।</p>
+
+<h3>8. Dashboard और Reports</h3>
+<p><b>Dashboard</b> पर Net sales, अनुमानित Gross profit, मिला हुआ पैसा, Stock की कीमत, कम stock, ग्राहकों से लेना और Suppliers को देना दिखता है। हाल के बिल पर डबल-क्लिक करके उसे खोल सकते हैं। <b>Reports</b> में रिपोर्ट चुनें (Sales, Purchases, Gross profit, Stock, Customer dues, Supplier dues, Audit log), अवधि चुनें, और <b>Export to Excel (CSV)</b> से Excel में खोलें।</p>
+
+<h3>9. Audit log</h3>
+<p><b>Reports</b> में <b>Audit log</b> पर दिखता है कि किसने कब क्या किया। इसे बदला या मिटाया नहीं जा सकता।</p>
+
+<h3>10. दिन के अंत में</h3>
+<ol>
+<li>Dashboard के आंकड़े अपने गल्ले से मिलाएं।</li>
+<li><b>Backup &amp; Restore</b> खोलें और <b>Back Up Now</b> दबाएं।</li>
+<li>कॉपी USB ड्राइव या Drive फ़ोल्डर में रखें। अगर 7 दिन से बैकअप नहीं लिया है तो ऐप खुलते ही याद दिलाता है।</li>
+</ol>
+
+<h3>11. License</h3>
+<p>ट्रायल 30 दिन का है, और <b>License</b> मेन्यू में बचे हुए दिन दिखते हैं। ख़त्म होने से पहले WhatsApp करके renew करवा लें। ख़त्म होने के बाद 15 दिन और काम कर सकते हैं (चेतावनी के साथ)। उसके बाद ऐप <b>view-only</b> हो जाता है। उसमें आप अपना डेटा देख सकते हैं और बैकअप ले सकते हैं, पर नया बिल नहीं बना सकते।</p>
+
+<h3>12. Restore</h3>
+<p>Restore सिर्फ़ Owner कर सकता है। Restore करने पर अभी का सारा डेटा बैकअप फ़ाइल वाले डेटा से बदल जाता है (पहले अभी के डेटा का एक सुरक्षा-बैकअप अपने आप बनता है)। इस्तेमाल करने से पहले हमसे पूछ लें।</p>
+
+<h3>अच्छी आदतें</h3>
+<ul>
+<li>बिल सेव होते समय कंप्यूटर बंद न करें।</li>
+<li>मिटाने की जगह Cancel या Return इस्तेमाल करें।</li>
+<li>रोज़ बैकअप लें।</li>
+<li>Username और Password सुरक्षित रखें।</li>
+<li>Windows दोबारा डालने से पहले बैकअप ले लें और नई License Key का इंतज़ाम कर लें।</li>
+</ul>
+
+</section>
+
+<footer>
+  <b>Supra Origin AI Private Limited</b><br>
+  WhatsApp / व्हाट्सऐप: 8954332272 &nbsp;|&nbsp; supraoriginai.arpit@gmail.com
+</footer>
+</div>
+<script>
+  function setLang(mode) {
+    document.body.className = mode === 'both' ? 'both' : mode;
+    document.getElementById('b-both').className = mode === 'both' ? 'on' : '';
+    document.getElementById('b-en').className = mode === 'only-en' ? 'on' : '';
+    document.getElementById('b-hi').className = mode === 'only-hi' ? 'on' : '';
+  }
+</script>
+</body>
+</html>

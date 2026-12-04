@@ -50,7 +50,7 @@
     .hero-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
     .hero-sub{font-size:16px;color:#94a3b8;max-width:560px;line-height:1.75}
     #posts{padding:80px 24px}
-    .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+    .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px}
     .post-card{background:var(--bg-card);border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.35s ease,box-shadow 0.35s ease,border-color 0.35s ease;display:flex;flex-direction:column}
     .post-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(37,99,235,0.12);border-color:rgba(37,99,235,0.25)}
     .post-thumb{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}

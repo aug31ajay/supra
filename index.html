@@ -117,7 +117,6 @@
       {"@type": "Question", "name": "Can you work with US or UK based companies remotely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We work with international clients remotely across all time zones. We offer flexible communication via email, video calls, and WhatsApp, and provide regular progress updates throughout the project."}},
       {"@type": "Question", "name": "What AI technologies do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "We work with Python, TensorFlow, PyTorch, OpenAI APIs, machine learning frameworks, NLP, computer vision, and cloud AI services on Azure and AWS. We build custom AI solutions tailored to your specific business needs."}},
       {"@type": "Question", "name": "How do I get a quote or schedule a consultation?", "acceptedAnswer": {"@type": "Answer", "text": "You can contact us via the form on this page, email us at thesupraoriginai@gmail.com, or chat directly on WhatsApp at +91-89543-32282. We respond within 24 hours and offer a free initial consultation."}},
-      {"@type": "Question", "name": "Do you offer RFID and biometric attendance systems?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — for the Indian market. We supply RFID smart ID cards, biometric attendance devices, attendance management software, and provide full installation and support across India. Visit our dedicated Attendance Solutions page for details."}},
       {"@type": "Question", "name": "What is your delivery timeline for custom software?", "acceptedAnswer": {"@type": "Answer", "text": "Timelines vary by project scope. A typical web application takes 4–8 weeks; larger AI or enterprise projects may take 2–4 months. We share a detailed project timeline before work begins and provide weekly status updates."}}
     ]
   }
@@ -261,21 +260,21 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 0;
       list-style: none;
     }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      padding: 7px 13px;
+      padding: 7px 6px;
       border-radius: 8px;
       transition: color var(--transition), background var(--transition);
       white-space: nowrap;
     }
     .nav-links a:hover       { color: var(--text); background: rgba(29,78,216,0.07); }
-    .nav-links a.nav-cta     { background: var(--gradient); color: #fff !important; border-radius: 50px; padding: 8px 22px; }
+    .nav-links a.nav-cta     { background: var(--gradient); color: #fff !important; border-radius: 50px; padding: 8px 14px; }
     .nav-links a.nav-cta:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(29,78,216,0.35); }
 
     .hamburger {
@@ -887,7 +886,7 @@
       flex-wrap: wrap; gap: 14px;
     }
     .footer-bottom p { color: #64748b; font-size: 13px; }
-    .fb-links { display: flex; gap: 22px; }
+    .fb-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
     .fb-links a { text-decoration: none; color: #64748b; font-size: 13px; transition: color var(--transition); }
     .fb-links a:hover { color: #94a3b8; }
 
@@ -1057,6 +1056,20 @@
       .form-row-2 { grid-template-columns: 1fr; }
       .vm-row     { grid-template-columns: 1fr; }
       .contact-form { padding: 30px 22px; }
+    }
+    @media (min-width: 769px) and (max-width: 1180px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: calc(var(--topbar-h) + var(--nav-h)); left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 2px;
+        padding: 18px; border-bottom: 1px solid rgba(29,78,216,0.12);
+        background: rgba(250,252,255,0.98); box-shadow: 0 8px 24px rgba(29,78,216,0.1);
+        max-height: calc(100vh - var(--topbar-h) - var(--nav-h)); overflow-y: auto; z-index: 999;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { padding: 11px 16px; text-align: center; display: block; }
     }
     @media (max-width: 520px) {
       .footer-grid { grid-template-columns: 1fr; }
@@ -1843,6 +1856,8 @@
         </div>
       </li>
       <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="our-clients.html">Our Clients</a></li>
+      <li><a href="our-products.html">Our Products</a></li>
       <li><a href="#technologies">Technologies</a></li>
       <li><a href="#industries">Industries</a></li>
       <li><a href="pricing.html">Pricing</a></li>
@@ -1897,7 +1912,6 @@
       <div class="hero-chips">
         <a href="#services" class="hero-chip"><i class="fas fa-brain"></i> AI Solutions</a>
         <a href="medical-services.html" class="hero-chip"><i class="fas fa-heartbeat"></i> Medical IT</a>
-        <a href="attendance-solutions.html" class="hero-chip"><i class="fas fa-id-card"></i> Attendance</a>
         <a href="#services" class="hero-chip"><i class="fas fa-globe"></i> Web Dev</a>
         <a href="#services" class="hero-chip"><i class="fas fa-mobile-alt"></i> Mobile Apps</a>
         <a href="#services" class="hero-chip"><i class="fas fa-cloud"></i> Cloud</a>
@@ -2127,24 +2141,6 @@
 
       <div class="svc-card fade-in-up">
         <span class="svc-num">08</span>
-        <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.18);border-radius:50px;padding:3px 11px;font-size:11px;font-weight:700;color:var(--purple);margin-bottom:12px;">🇮🇳 India Market</span>
-        <div class="svc-icon"><i class="fas fa-id-card"></i></div>
-        <h3>RFID Attendance Systems</h3>
-        <p>Complete RFID-based attendance solutions — smart ID cards, readers, and management software for schools, colleges, and corporates across India.</p>
-        <a href="attendance-solutions.html" class="svc-link" onclick="trackEvent('attendance_page_visit','navigation','services_card')">View Attendance Solutions <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <div class="svc-card fade-in-up">
-        <span class="svc-num">09</span>
-        <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.18);border-radius:50px;padding:3px 11px;font-size:11px;font-weight:700;color:var(--purple);margin-bottom:12px;">🇮🇳 India Market</span>
-        <div class="svc-icon"><i class="fas fa-fingerprint"></i></div>
-        <h3>Biometric Devices &amp; Hardware</h3>
-        <p>Fingerprint, face recognition, and iris scanner devices for tamper-proof attendance and access control. Pan-India installation and AMC support.</p>
-        <a href="attendance-solutions.html" class="svc-link" onclick="trackEvent('attendance_page_visit','navigation','services_card_biometric')">View Biometric Solutions <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <div class="svc-card fade-in-up">
-        <span class="svc-num">10</span>
         <div class="svc-icon"><i class="fas fa-tools"></i></div>
         <h3>Maintenance &amp; Support</h3>
         <p>Ongoing software maintenance — bug fixes, security patches, performance monitoring, backups, and updates. We support systems built by any vendor, not just our own.</p>
@@ -2291,7 +2287,7 @@
     <div class="section-header fade-in-up">
       <div class="section-label">Insights &amp; Resources</div>
       <h2 class="section-title">Perspectives on <span>AI &amp; Technology</span></h2>
-      <p class="section-subtitle">Quick reads on AI automation, offshore development, and smart attendance technology.</p>
+      <p class="section-subtitle">Quick reads on AI automation, offshore development, and practical software delivery.</p>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;" class="fade-in-up">
@@ -2308,13 +2304,6 @@
         <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.4;">AI Automation for Small Business — Where to Start in 2025</h3>
         <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">From document processing to customer query automation — a practical overview of where AI delivers the fastest ROI for small and medium businesses.</p>
         <a href="blog/ai-automation-small-business-2025.html" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('blog_visit','navigation','insights_ai_automation')">Read Article <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <div style="background:#fff;border:1px solid rgba(37,99,235,0.09);border-radius:var(--radius-lg);padding:30px 26px;box-shadow:var(--shadow-sm);transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(37,99,235,0.13)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.14);border-radius:50px;padding:4px 13px;font-size:11px;font-weight:700;color:var(--purple);margin-bottom:16px;">🇮🇳 India Market</div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.4;">How RFID Attendance Systems Work — A Complete Guide for Indian Schools &amp; Corporates</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">From RFID card enrollment to real-time attendance reports — understand exactly how modern RFID attendance systems improve accuracy and save hours of admin time each week.</p>
-        <a href="blog/rfid-attendance-guide.html" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('blog_visit','navigation','insights_rfid')">Read Article <i class="fas fa-arrow-right"></i></a>
       </div>
 
     </div>
@@ -2350,16 +2339,6 @@
           <div style="display:flex;gap:6px;margin-bottom:10px;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(234,179,8,0.12);color:#92400e;border:1px solid rgba(234,179,8,0.3);padding:3px 10px;border-radius:50px;">Sample Project</span><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(37,99,235,0.08);color:var(--purple);border:1px solid rgba(37,99,235,0.18);padding:3px 10px;border-radius:50px;">Healthcare</span></div>
           <h3 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">Telehealth Appointment Platform</h3>
           <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;">Secure video consultations, CPT code tagging, SOAP note generation, and EDI 837 export for independent medical practices.</p>
-          <a href="portfolio.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('portfolio_visit','navigation','portfolio_teaser')">See Full Portfolio <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-
-      <div style="background:#fff;border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.35s,box-shadow 0.35s,border-color 0.35s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(37,99,235,0.12)';this.style.borderColor='rgba(37,99,235,0.25)'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor=''">
-        <div style="height:140px;background:linear-gradient(135deg,#1a0a2e,#4c1d95);display:flex;align-items:center;justify-content:center;font-size:40px;"><i class="fas fa-id-card" style="background:linear-gradient(135deg,#fff,rgba(255,255,255,0.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i></div>
-        <div style="padding:20px;">
-          <div style="display:flex;gap:6px;margin-bottom:10px;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(37,99,235,0.08);color:var(--purple);border:1px solid rgba(37,99,235,0.18);padding:3px 10px;border-radius:50px;">Production-Type</span><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(37,99,235,0.08);color:var(--purple);border:1px solid rgba(37,99,235,0.18);padding:3px 10px;border-radius:50px;">IoT / RFID</span></div>
-          <h3 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">RFID Attendance System</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;">Cloud-connected RFID attendance for schools and enterprises — real-time check-in, parent SMS alerts, and admin dashboard.</p>
           <a href="portfolio.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('portfolio_visit','navigation','portfolio_teaser')">See Full Portfolio <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
@@ -2455,14 +2434,6 @@
           <span class="faq-toggle"><i class="fas fa-plus"></i></span>
         </div>
         <div class="faq-a"><p>You can contact us via the form on this page, email us at thesupraoriginai@gmail.com, or chat directly on WhatsApp at +91-89543-32282. We respond within 24 hours and offer a free initial consultation.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <h4>Do you offer RFID and biometric attendance systems?</h4>
-          <span class="faq-toggle"><i class="fas fa-plus"></i></span>
-        </div>
-        <div class="faq-a"><p>Yes — for the Indian market. We supply RFID smart ID cards, biometric attendance devices, attendance management software, and provide full installation and support across India. Visit our dedicated <a href="attendance-solutions.html" style="color:var(--cyan);">Attendance Solutions page</a> for details.</p></div>
       </div>
 
       <div class="faq-item">
@@ -2621,6 +2592,8 @@
       <ul class="ft-links">
         <li><a href="#about">About Us</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="our-clients.html">Our Clients</a></li>
+        <li><a href="our-products.html">Our Products</a></li>
         <li><a href="pricing.html">Pricing</a></li>
           <li><a href="#why-us">Why Choose Us</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -2654,6 +2627,8 @@
   <div class="footer-bottom">
     <p>© 2025 Supra Origin AI Private Limited. All rights reserved.</p>
     <div class="fb-links">
+      <a href="our-clients.html">Our Clients</a>
+      <a href="our-products.html">Our Products</a>
       <a href="https://www.instagram.com/supraoriginai" target="_blank" rel="noopener"><i class="fab fa-instagram" style="margin-right:5px"></i>Instagram</a>
       <a href="https://www.facebook.com/profile.php?id=61579569406102" target="_blank" rel="noopener"><i class="fab fa-facebook-f" style="margin-right:5px"></i>Facebook</a>
       <a href="#">Privacy Policy</a>
