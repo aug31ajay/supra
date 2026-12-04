@@ -167,7 +167,7 @@
     .nav-dropdown { position: relative; }
     .nav-dropdown > a { display: inline-flex; align-items: center; gap: 5px; }
     .dd-chevron { font-size: 8px; color: var(--muted); transition: transform var(--transition); }
-    .nav-dropdown:hover .dd-chevron { transform: rotate(180deg); color: var(--purple); }
+    .nav-dropdown.dd-open .dd-chevron { transform: rotate(180deg); color: var(--purple); }
     .dropdown-menu {
       position: absolute; top: calc(100% + 12px); left: 50%;
       transform: translateX(-50%) translateY(-6px);
@@ -179,7 +179,7 @@
     }
     .dropdown-menu::before { content: ''; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); border: 7px solid transparent; border-bottom: 7px solid rgba(37,99,235,0.1); }
     .dropdown-menu::after  { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-bottom: 5px solid #fff; }
-    .nav-dropdown:hover .dropdown-menu { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown.dd-open .dropdown-menu { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
     .dd-group-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); padding: 6px 12px 4px; }
     .dd-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500; transition: background var(--transition), color var(--transition); white-space: nowrap; }
     .dd-item:hover { background: rgba(37,99,235,0.06); color: var(--purple); }
@@ -669,7 +669,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="index.html#about">About</a></li>
       <li class="nav-dropdown" id="servicesDropdown">
-        <a href="index.html#services" onclick="if(window.innerWidth<=768){event.preventDefault();this.closest('.nav-dropdown').classList.toggle('dd-open');}">Services <i class="fas fa-chevron-down dd-chevron"></i></a>
+        <a href="index.html#services" onclick="event.preventDefault();this.closest('.nav-dropdown').classList.toggle('dd-open');">Services <i class="fas fa-chevron-down dd-chevron"></i></a>
         <div class="dropdown-menu">
           <div class="dd-group-label">AI &amp; Technology</div>
           <a href="index.html#services" class="dd-item"><i class="fas fa-brain"></i> Artificial Intelligence</a>
@@ -1365,6 +1365,7 @@
   function toggleNav() {
     document.getElementById('navLinks').classList.toggle('open');
   }
+  document.addEventListener('click',function(e){const dd=document.getElementById('servicesDropdown');if(dd&&!dd.contains(e.target))dd.classList.remove('dd-open');});
 
   /* Scroll reveal */
   const observer = new IntersectionObserver((entries) => {

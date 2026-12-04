@@ -301,7 +301,7 @@
     .nav-dropdown { position: relative; }
     .nav-dropdown > a { display: inline-flex; align-items: center; gap: 5px; }
     .dd-chevron { font-size: 8px; color: var(--muted); transition: transform var(--transition); }
-    .nav-dropdown:hover .dd-chevron { transform: rotate(180deg); color: var(--purple); }
+    .nav-dropdown.dd-open .dd-chevron { transform: rotate(180deg); color: var(--purple); }
 
     .dropdown-menu {
       position: absolute;
@@ -327,7 +327,7 @@
       transform: translateX(-50%);
       border: 5px solid transparent; border-bottom: 5px solid #fff;
     }
-    .nav-dropdown:hover .dropdown-menu {
+    .nav-dropdown.dd-open .dropdown-menu {
       opacity: 1; pointer-events: auto;
       transform: translateX(-50%) translateY(0);
     }
@@ -1108,6 +1108,7 @@
     ============================================================ */
     .hero-showcase {
       position: relative; max-width: 440px; margin: 0 auto;
+      padding: 22px 30px 36px;
     }
     /* Main image card */
     .hsc-main {
@@ -1116,9 +1117,9 @@
       border: 2px solid rgba(255,255,255,0.5);
       animation: fadeUp 0.9s ease 0.2s both;
     }
-    .hsc-main img { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .hsc-main img { width: 100%; height: 360px; object-fit: cover; display: block; }
     .hsc-main-fallback {
-      width: 100%; height: 260px;
+      width: 100%; height: 360px;
       background: linear-gradient(145deg, #dbeafe, #bfdbfe);
       display: flex; align-items: center; justify-content: center;
       flex-direction: column; gap: 10px;
@@ -1151,32 +1152,20 @@
       box-shadow: 0 0 0 0 rgba(16,185,129,0.5);
       animation: ping 1.8s ease-in-out infinite;
     }
-    /* Mini product row */
-    .hsc-mini-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      margin-top: 12px;
+    /* Side floating cards */
+    .hsc-side-card {
+      position: absolute; z-index: 5;
+      display: flex; align-items: center; gap: 9px;
+      padding: 10px 14px; border-radius: 13px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(14px);
+      border: 1px solid rgba(29,78,216,0.16);
+      box-shadow: 0 8px 28px rgba(29,78,216,0.14);
     }
-    .hsc-mini {
-      border-radius: 14px; overflow: hidden; position: relative;
-      box-shadow: 0 8px 28px rgba(29,78,216,0.1);
-      border: 1.5px solid rgba(255,255,255,0.55);
-      animation: fadeUp 0.9s ease 0.4s both;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .hsc-mini:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(29,78,216,0.16); }
-    .hsc-mini img { width: 100%; height: 110px; object-fit: cover; display: block; }
-    .hsc-mini-fallback {
-      width: 100%; height: 110px;
-      background: linear-gradient(145deg, #d4dff5, #ccd8f0);
-      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px;
-    }
-    .hsc-mini-fallback i { font-size: 26px; color: var(--purple); opacity: 0.45; }
-    .hsc-mini-label {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(15,23,42,0.75));
-      color: #f1f5f9; font-size: 11px; font-weight: 600;
-      padding: 14px 10px 8px; text-align: center;
-    }
+    .hsc-side-card i { font-size: 17px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hsc-side-card strong { display: block; font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .hsc-side-card span   { display: block; font-size: 10px; color: var(--muted); }
+    .hsc-sc-left  { left: -20px; top: 36%; animation: floatA 4.0s ease-in-out infinite 0.7s; }
+    .hsc-sc-right { right: -20px; top: 60%; animation: floatB 4.5s ease-in-out infinite 1.4s; }
     /* Floating tech tags */
     .hsc-tag {
       position: absolute;
@@ -1218,9 +1207,9 @@
       .hero-showcase { margin-top: 32px; }
     }
     @media (max-width: 640px) {
-      .hsc-main img { height: 200px; }
-      .hsc-mini img { height: 90px; }
+      .hsc-main img { height: 260px; }
       .hsc-tag { display: none; }
+      .hsc-side-card { display: none; }
     }
 
     /* ============================================================
@@ -1367,7 +1356,7 @@
       white-space: nowrap; max-width: 80vw;
       overflow: hidden; text-overflow: ellipsis; z-index: 10001;
     }
-    .banner-slide img, .hsc-main img, .hsc-mini img, .att-img-item img { cursor: zoom-in !important; }
+    .banner-slide img, .hsc-main img, .att-img-item img { cursor: zoom-in !important; }
     @media (max-width: 640px) {
       .lb-arrow { width: 38px; height: 38px; font-size: 14px; }
       #lb-prev { left: 6px; } #lb-next { right: 6px; }
@@ -1725,7 +1714,7 @@
 
     /* ---- Showcase cards ---- */
     .hsc-main { box-shadow: 0 24px 80px rgba(37,99,235,0.2) !important; border-color: rgba(255,255,255,0.6) !important; }
-    .hsc-mini { box-shadow: 0 8px 28px rgba(37,99,235,0.12) !important; border-color: rgba(255,255,255,0.6) !important; }
+    .hsc-side-card { background: rgba(255,255,255,0.96) !important; border-color: rgba(37,99,235,0.14) !important; }
     .hsc-tag { background: rgba(250,252,255,0.95) !important; border-color: rgba(37,99,235,0.13) !important; }
     .hsc-stat-badge { background: rgba(255,255,255,0.94) !important; border-color: rgba(37,99,235,0.12) !important; }
     .hsc-main-fallback { background: linear-gradient(145deg, #dbeafe, #bfdbfe) !important; }
@@ -1840,24 +1829,23 @@
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li class="nav-dropdown" id="servicesDropdown">
-        <a href="#services" onclick="if(window.innerWidth<=768){event.preventDefault();this.closest('.nav-dropdown').classList.toggle('dd-open');}">Services <i class="fas fa-chevron-down dd-chevron"></i></a>
+        <a href="#services" onclick="event.preventDefault();this.closest('.nav-dropdown').classList.toggle('dd-open');">Services <i class="fas fa-chevron-down dd-chevron"></i></a>
         <div class="dropdown-menu">
           <div class="dd-group-label">AI &amp; Technology</div>
-          <a href="#services" class="dd-item" onclick="if(document.getElementById('navLinks').classList.contains('open')){toggleNav();}"><i class="fas fa-brain"></i> Artificial Intelligence</a>
-          <a href="#services" class="dd-item" onclick="if(document.getElementById('navLinks').classList.contains('open')){toggleNav();}"><i class="fas fa-cogs"></i> Machine Learning</a>
-          <a href="#services" class="dd-item" onclick="if(document.getElementById('navLinks').classList.contains('open')){toggleNav();}"><i class="fas fa-laptop-code"></i> Custom Software</a>
-          <a href="#services" class="dd-item" onclick="if(document.getElementById('navLinks').classList.contains('open')){toggleNav();}"><i class="fas fa-globe"></i> Web Applications</a>
-          <a href="#services" class="dd-item" onclick="if(document.getElementById('navLinks').classList.contains('open')){toggleNav();}"><i class="fas fa-mobile-alt"></i> Mobile Apps</a>
-          <a href="#services" class="dd-item" onclick="if(document.getElementById('navLinks').classList.contains('open')){toggleNav();}"><i class="fas fa-cloud"></i> Cloud Solutions</a>
-          <a href="#services" class="dd-item" onclick="if(document.getElementById('navLinks').classList.contains('open')){toggleNav();}"><i class="fas fa-chart-bar"></i> Data Analytics</a>
+          <a href="ai-ml-solutions.html" class="dd-item"><i class="fas fa-brain"></i> AI / ML Solutions</a>
+          <a href="software-development.html" class="dd-item"><i class="fas fa-laptop-code"></i> Software Development</a>
+          <a href="mobile-app-development.html" class="dd-item"><i class="fas fa-mobile-alt"></i> Mobile App Development</a>
+          <a href="maintenance-support.html" class="dd-item"><i class="fas fa-tools"></i> Maintenance &amp; Support</a>
           <div class="dd-divider"></div>
           <div class="dd-group-label">Industry Solutions</div>
           <a href="medical-services.html" class="dd-item dd-pill"><i class="fas fa-heartbeat"></i> Medical Domain</a>
           <a href="attendance-solutions.html" class="dd-item dd-pill"><i class="fas fa-id-card"></i> RFID Attendance</a>
         </div>
       </li>
+      <li><a href="portfolio.html">Portfolio</a></li>
       <li><a href="#technologies">Technologies</a></li>
       <li><a href="#industries">Industries</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
       <li><a href="#why-us">Why Us</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
@@ -1948,6 +1936,16 @@
         <div class="hsc-tag hsc-t2"><i class="fas fa-cloud"></i> Cloud</div>
         <div class="hsc-tag hsc-t3"><i class="fas fa-globe"></i> Global</div>
 
+        <!-- Side floating info cards -->
+        <div class="hsc-side-card hsc-sc-left">
+          <i class="fas fa-rocket"></i>
+          <div><strong>Agile</strong><span>Delivery</span></div>
+        </div>
+        <div class="hsc-side-card hsc-sc-right">
+          <i class="fas fa-shield-alt"></i>
+          <div><strong>Secure</strong><span>By Design</span></div>
+        </div>
+
         <!-- Main feature image -->
         <div class="hsc-main">
           <img src="Images/webposter1.jpeg" alt="Supra Origin AI — Global AI &amp; Software Solutions"
@@ -1960,22 +1958,6 @@
           <div class="hsc-stat-badge">
             <i class="fas fa-phone" style="color:var(--purple)"></i>
             <div><strong>Free</strong><span>Consultation</span></div>
-          </div>
-        </div>
-
-        <!-- Mini tech visuals row -->
-        <div class="hsc-mini-row">
-          <div class="hsc-mini">
-            <div class="hsc-mini-fallback" style="display:flex;background:linear-gradient(145deg,#dbeafe,#bfdbfe);">
-              <i class="fas fa-brain" style="font-size:32px;color:var(--purple);opacity:0.7;"></i>
-            </div>
-            <div class="hsc-mini-label">AI & Automation</div>
-          </div>
-          <div class="hsc-mini">
-            <div class="hsc-mini-fallback" style="display:flex;background:linear-gradient(145deg,#dbeafe,#c7d2fe);">
-              <i class="fas fa-laptop-code" style="font-size:32px;color:var(--purple);opacity:0.7;"></i>
-            </div>
-            <div class="hsc-mini-label">Custom Software</div>
           </div>
         </div>
 
@@ -2092,7 +2074,7 @@
         <div class="svc-icon"><i class="fas fa-brain"></i></div>
         <h3>Artificial Intelligence Solutions</h3>
         <p>We design AI-powered systems that automate decision-making, improve efficiency, and generate intelligent insights for businesses.</p>
-        <div class="svc-link">Learn More <i class="fas fa-arrow-right"></i></div>
+        <a href="ai-ml-solutions.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','ai_solutions_card')">Learn More <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div class="svc-card fade-in-up">
@@ -2100,7 +2082,7 @@
         <div class="svc-icon"><i class="fas fa-cogs"></i></div>
         <h3>Machine Learning Development</h3>
         <p>Custom ML models for predictive analytics, recommendation systems, automation, and intelligent data processing.</p>
-        <div class="svc-link">Learn More <i class="fas fa-arrow-right"></i></div>
+        <a href="ai-ml-solutions.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','ml_card')">Learn More <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div class="svc-card fade-in-up">
@@ -2108,7 +2090,7 @@
         <div class="svc-icon"><i class="fas fa-laptop-code"></i></div>
         <h3>Custom Software Development</h3>
         <p>Scalable, enterprise-grade applications tailored to your unique business requirements and long-term objectives.</p>
-        <div class="svc-link">Learn More <i class="fas fa-arrow-right"></i></div>
+        <a href="software-development.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','software_card')">Learn More <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div class="svc-card fade-in-up">
@@ -2116,7 +2098,7 @@
         <div class="svc-icon"><i class="fas fa-globe"></i></div>
         <h3>Web Application Development</h3>
         <p>Modern, responsive, and secure web platforms built using the latest technologies for exceptional performance.</p>
-        <div class="svc-link">Learn More <i class="fas fa-arrow-right"></i></div>
+        <a href="software-development.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','web_card')">Learn More <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div class="svc-card fade-in-up">
@@ -2124,7 +2106,7 @@
         <div class="svc-icon"><i class="fas fa-mobile-alt"></i></div>
         <h3>Mobile App Development</h3>
         <p>High-performance Android and iOS applications designed for scalability, performance, and superior user experience.</p>
-        <div class="svc-link">Learn More <i class="fas fa-arrow-right"></i></div>
+        <a href="mobile-app-development.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','mobile_card')">Learn More <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div class="svc-card fade-in-up">
@@ -2132,7 +2114,7 @@
         <div class="svc-icon"><i class="fas fa-cloud"></i></div>
         <h3>Cloud Solutions</h3>
         <p>Secure and scalable cloud infrastructure, seamless cloud migration, and end-to-end DevOps solutions.</p>
-        <div class="svc-link">Learn More <i class="fas fa-arrow-right"></i></div>
+        <a href="software-development.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','cloud_card')">Learn More <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div class="svc-card fade-in-up" style="grid-column: span 1;">
@@ -2140,7 +2122,7 @@
         <div class="svc-icon"><i class="fas fa-chart-bar"></i></div>
         <h3>Data Analytics</h3>
         <p>Transform raw data into actionable insights with advanced analytics, visualization, and intelligent reporting systems.</p>
-        <div class="svc-link">Learn More <i class="fas fa-arrow-right"></i></div>
+        <a href="ai-ml-solutions.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','analytics_card')">Learn More <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div class="svc-card fade-in-up">
@@ -2159,6 +2141,14 @@
         <h3>Biometric Devices &amp; Hardware</h3>
         <p>Fingerprint, face recognition, and iris scanner devices for tamper-proof attendance and access control. Pan-India installation and AMC support.</p>
         <a href="attendance-solutions.html" class="svc-link" onclick="trackEvent('attendance_page_visit','navigation','services_card_biometric')">View Biometric Solutions <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="svc-card fade-in-up">
+        <span class="svc-num">10</span>
+        <div class="svc-icon"><i class="fas fa-tools"></i></div>
+        <h3>Maintenance &amp; Support</h3>
+        <p>Ongoing software maintenance — bug fixes, security patches, performance monitoring, backups, and updates. We support systems built by any vendor, not just our own.</p>
+        <a href="maintenance-support.html" class="svc-link" onclick="trackEvent('service_page_visit','navigation','maintenance_card')">View Support Plans <i class="fas fa-arrow-right"></i></a>
       </div>
 
     </div>
@@ -2310,24 +2300,114 @@
         <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.14);border-radius:50px;padding:4px 13px;font-size:11px;font-weight:700;color:var(--purple);margin-bottom:16px;">🌍 International</div>
         <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.4;">How to Hire AI Developers in India — A US Client's Guide</h3>
         <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">What to look for, how to evaluate, and how to manage a remote AI development team from India effectively — for US and UK business owners.</p>
-        <a href="#contact" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;">Talk to Our Team <i class="fas fa-arrow-right"></i></a>
+        <a href="blog/hire-ai-developers-india.html" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('blog_visit','navigation','insights_hire_ai')">Read Article <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div style="background:#fff;border:1px solid rgba(37,99,235,0.09);border-radius:var(--radius-lg);padding:30px 26px;box-shadow:var(--shadow-sm);transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(37,99,235,0.13)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.14);border-radius:50px;padding:4px 13px;font-size:11px;font-weight:700;color:var(--purple);margin-bottom:16px;">🤖 AI Automation</div>
         <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.4;">AI Automation for Small Business — Where to Start in 2025</h3>
         <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">From document processing to customer query automation — a practical overview of where AI delivers the fastest ROI for small and medium businesses.</p>
-        <a href="#contact" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;">Start with a Free Consult <i class="fas fa-arrow-right"></i></a>
+        <a href="blog/ai-automation-small-business-2025.html" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('blog_visit','navigation','insights_ai_automation')">Read Article <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <div style="background:#fff;border:1px solid rgba(37,99,235,0.09);border-radius:var(--radius-lg);padding:30px 26px;box-shadow:var(--shadow-sm);transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(37,99,235,0.13)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.14);border-radius:50px;padding:4px 13px;font-size:11px;font-weight:700;color:var(--purple);margin-bottom:16px;">🇮🇳 India Market</div>
         <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.4;">How RFID Attendance Systems Work — A Complete Guide for Indian Schools &amp; Corporates</h3>
         <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">From RFID card enrollment to real-time attendance reports — understand exactly how modern RFID attendance systems improve accuracy and save hours of admin time each week.</p>
-        <a href="attendance-solutions.html" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('attendance_page_visit','navigation','insights_section')">Explore Attendance Solutions <i class="fas fa-arrow-right"></i></a>
+        <a href="blog/rfid-attendance-guide.html" style="font-size:13px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('blog_visit','navigation','insights_rfid')">Read Article <i class="fas fa-arrow-right"></i></a>
       </div>
 
     </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PORTFOLIO TEASER
+============================================================ -->
+<section id="portfolio-teaser" class="section" style="background:var(--bg-raised);">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Sample <span>Projects</span></h2>
+      <p class="section-subtitle">A selection of builds that demonstrate the type and quality of work we deliver. Projects marked "Sample" are concept builds; we label all work honestly.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;" class="fade-in-up">
+
+      <div style="background:#fff;border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.35s,box-shadow 0.35s,border-color 0.35s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(37,99,235,0.12)';this.style.borderColor='rgba(37,99,235,0.25)'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor=''">
+        <div style="height:140px;background:linear-gradient(135deg,#0a1628,#1e3a5f);display:flex;align-items:center;justify-content:center;font-size:40px;"><i class="fas fa-robot" style="background:linear-gradient(135deg,#fff,rgba(255,255,255,0.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i></div>
+        <div style="padding:20px;">
+          <div style="display:flex;gap:6px;margin-bottom:10px;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(234,179,8,0.12);color:#92400e;border:1px solid rgba(234,179,8,0.3);padding:3px 10px;border-radius:50px;">Sample Project</span><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(37,99,235,0.08);color:var(--purple);border:1px solid rgba(37,99,235,0.18);padding:3px 10px;border-radius:50px;">AI</span></div>
+          <h3 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">AI Customer Support Chatbot</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;">Conversational AI integrated with a CRM — handling FAQs, routing escalations, and logging support tickets automatically.</p>
+          <a href="portfolio.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('portfolio_visit','navigation','portfolio_teaser')">See Full Portfolio <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.35s,box-shadow 0.35s,border-color 0.35s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(37,99,235,0.12)';this.style.borderColor='rgba(37,99,235,0.25)'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor=''">
+        <div style="height:140px;background:linear-gradient(135deg,#071c12,#0a3d2b);display:flex;align-items:center;justify-content:center;font-size:40px;"><i class="fas fa-heartbeat" style="background:linear-gradient(135deg,#fff,rgba(255,255,255,0.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i></div>
+        <div style="padding:20px;">
+          <div style="display:flex;gap:6px;margin-bottom:10px;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(234,179,8,0.12);color:#92400e;border:1px solid rgba(234,179,8,0.3);padding:3px 10px;border-radius:50px;">Sample Project</span><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(37,99,235,0.08);color:var(--purple);border:1px solid rgba(37,99,235,0.18);padding:3px 10px;border-radius:50px;">Healthcare</span></div>
+          <h3 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">Telehealth Appointment Platform</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;">Secure video consultations, CPT code tagging, SOAP note generation, and EDI 837 export for independent medical practices.</p>
+          <a href="portfolio.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('portfolio_visit','navigation','portfolio_teaser')">See Full Portfolio <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid rgba(37,99,235,0.1);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.35s,box-shadow 0.35s,border-color 0.35s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(37,99,235,0.12)';this.style.borderColor='rgba(37,99,235,0.25)'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor=''">
+        <div style="height:140px;background:linear-gradient(135deg,#1a0a2e,#4c1d95);display:flex;align-items:center;justify-content:center;font-size:40px;"><i class="fas fa-id-card" style="background:linear-gradient(135deg,#fff,rgba(255,255,255,0.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i></div>
+        <div style="padding:20px;">
+          <div style="display:flex;gap:6px;margin-bottom:10px;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(37,99,235,0.08);color:var(--purple);border:1px solid rgba(37,99,235,0.18);padding:3px 10px;border-radius:50px;">Production-Type</span><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(37,99,235,0.08);color:var(--purple);border:1px solid rgba(37,99,235,0.18);padding:3px 10px;border-radius:50px;">IoT / RFID</span></div>
+          <h3 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">RFID Attendance System</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;">Cloud-connected RFID attendance for schools and enterprises — real-time check-in, parent SMS alerts, and admin dashboard.</p>
+          <a href="portfolio.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('portfolio_visit','navigation','portfolio_teaser')">See Full Portfolio <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:36px;" class="fade-in-up">
+      <a href="portfolio.html" style="display:inline-flex;align-items:center;gap:9px;padding:13px 30px;border-radius:50px;background:var(--gradient);color:#fff;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 24px rgba(37,99,235,0.35);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 36px rgba(37,99,235,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 24px rgba(37,99,235,0.35)'" onclick="trackEvent('portfolio_visit','navigation','portfolio_teaser_cta')"><i class="fas fa-folder-open"></i> View Full Portfolio</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PRICING TEASER
+============================================================ -->
+<section id="pricing" class="section" style="background:var(--bg-base);">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <div class="section-label">Engagement Models</div>
+      <h2 class="section-title">How We <span>Work Together</span></h2>
+      <p class="section-subtitle">Three ways to engage — choose what fits your project. Every engagement starts with a free consultation and a written proposal before any commitment.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;" class="fade-in-up">
+
+      <div style="background:#fff;border:2px solid rgba(37,99,235,0.12);border-radius:var(--radius-lg);padding:30px 26px;box-shadow:var(--shadow-sm);transition:all 0.3s;" onmouseover="this.style.borderColor='rgba(37,99,235,0.3)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(37,99,235,0.12)';this.style.transform=''">
+        <div style="width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.14);font-size:22px;margin-bottom:18px;"><i class="fas fa-file-invoice-dollar" style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i></div>
+        <h3 style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px;">Fixed Price</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:16px;">Defined scope, agreed cost, milestone payments. No surprises on the invoice. Best for well-defined projects with clear requirements.</p>
+        <a href="pricing.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('pricing_visit','navigation','pricing_teaser')">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div style="background:#fff;border:2px solid var(--purple);border-radius:var(--radius-lg);padding:30px 26px;box-shadow:0 8px 40px rgba(37,99,235,0.15);position:relative;transition:all 0.3s;">
+        <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gradient);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:5px 18px;border-radius:50px;white-space:nowrap;">Flexible</div>
+        <div style="width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.14);font-size:22px;margin-bottom:18px;"><i class="fas fa-clock" style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i></div>
+        <h3 style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px;">Hourly / T&amp;M</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:16px;">Pay for actual hours worked. Weekly timesheets, adjust priorities sprint-by-sprint. Best for iterative development or evolving scope.</p>
+        <a href="pricing.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('pricing_visit','navigation','pricing_teaser')">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div style="background:#fff;border:2px solid rgba(37,99,235,0.12);border-radius:var(--radius-lg);padding:30px 26px;box-shadow:var(--shadow-sm);transition:all 0.3s;" onmouseover="this.style.borderColor='rgba(37,99,235,0.3)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(37,99,235,0.12)';this.style.transform=''">
+        <div style="width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.14);font-size:22px;margin-bottom:18px;"><i class="fas fa-users" style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i></div>
+        <h3 style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px;">Dedicated Team</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:16px;">A committed team on a monthly retainer — like hiring developers without the overhead. Predictable cost, direct communication, scales up or down.</p>
+        <a href="pricing.html" style="font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px;" onclick="trackEvent('pricing_visit','navigation','pricing_teaser')">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:24px;" class="fade-in-up">We discuss your project first, then recommend the right model — and give you a written estimate before work begins. <a href="pricing.html" style="color:var(--cyan);font-weight:600;text-decoration:none;">See full pricing details →</a></p>
   </div>
 </section>
 
@@ -2413,7 +2493,7 @@
 
       <div class="fade-in-up">
         <h3 class="ci-title">Let's Build Something Together</h3>
-        <p class="ci-desc">We are a new AI company actively seeking our first clients. Whether you need AI solutions, a website, mobile app, or smart attendance system — reach out and we will give you our full attention and competitive pricing.</p>
+        <p class="ci-desc">We work closely with every client to deliver results that matter — reach out and let's discuss your project. Free consultation, no obligation.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
           <a href="https://wa.me/918954332282?text=Hi%2C%20I%27m%20interested%20in%20Supra%20Origin%20AI%27s%20services.%20Please%20get%20in%20touch." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:50px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,0.3);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(37,211,102,0.45)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(37,211,102,0.3)'" onclick="trackEvent('whatsapp_click','engagement','contact_section')">
             <i class="fab fa-whatsapp" style="font-size:18px"></i> Chat on WhatsApp
@@ -2540,9 +2620,9 @@
       <h4>Company</h4>
       <ul class="ft-links">
         <li><a href="#about">About Us</a></li>
-        <li><a href="#why-us">Why Choose Us</a></li>
-        <li><a href="#industries">Industries</a></li>
-        <li><a href="#insights">Insights</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -2550,11 +2630,11 @@
     <div class="ft-col">
       <h4>Services</h4>
       <ul class="ft-links">
-        <li><a href="#services">AI Solutions</a></li>
-        <li><a href="#services">Custom Software</a></li>
-        <li><a href="#services">Web &amp; Mobile Apps</a></li>
-        <li><a href="#services">Cloud Solutions</a></li>
-        <li><a href="#services">Data Analytics</a></li>
+        <li><a href="ai-ml-solutions.html">AI / ML Solutions</a></li>
+        <li><a href="software-development.html">Software Development</a></li>
+        <li><a href="mobile-app-development.html">Mobile Apps</a></li>
+        <li><a href="maintenance-support.html">Maintenance &amp; Support</a></li>
+        <li><a href="medical-services.html">Medical Domain</a></li>
         <li><a href="attendance-solutions.html">Attendance Solutions 🇮🇳</a></li>
       </ul>
     </div>
@@ -2698,9 +2778,14 @@
     const links = document.getElementById('navLinks');
     links.classList.toggle('open');
   }
-  document.querySelectorAll('.nav-links a').forEach(a =>
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
-  );
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    if (a.closest('.nav-dropdown') && !a.closest('.dropdown-menu')) return;
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+  document.addEventListener('click', function(e) {
+    const dd = document.getElementById('servicesDropdown');
+    if (dd && !dd.contains(e.target)) dd.classList.remove('dd-open');
+  });
 
   /* ---------- Floating particles ---------- */
   (function spawnParticles() {

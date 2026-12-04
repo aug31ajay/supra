@@ -37,8 +37,19 @@ supra/
 ├── index.html                        # Global homepage — AI, software, cloud (international-first)
 ├── attendance-solutions.html         # India-focused RFID/Biometric landing page
 ├── medical-services.html             # US Healthcare IT — CPT, MIPS, PQRS, EDI, Telehealth, EHR
+├── ai-ml-solutions.html              # AI / ML service page
+├── software-development.html         # Software development service page
+├── mobile-app-development.html       # Mobile app development service page
+├── maintenance-support.html          # Maintenance & Support service page (new)
+├── portfolio.html                    # Portfolio page — sample + concept builds
+├── pricing.html                      # Pricing / engagement models page
+├── blog/
+│   ├── index.html                    # Blog listing page
+│   ├── hire-ai-developers-india.html # Blog article — 800+ words
+│   ├── ai-automation-small-business-2025.html  # Blog article — 800+ words
+│   └── rfid-attendance-guide.html    # Blog article — 800+ words
 ├── robots.txt                        # Allow all; points to sitemap
-├── sitemap.xml                       # 3 URLs (lastmod updated on every deploy)
+├── sitemap.xml                       # 13 URLs (updated July 2026)
 ├── .cpanel.yml                       # Legacy deploy config
 ├── .github/
 │   └── workflows/
@@ -213,14 +224,14 @@ https://wa.me/918954332282?text=Hi%2C%20I%27m%20interested%20in%20Supra%20Origin
 | — | Footer | 4-column footer | Both numbers listed; no routing labels |
 | — | `#wa-float` | Floating WhatsApp button | Updated to 32282 |
 
-### Navigation Links Order
-Home · About · **Services (dropdown)** · Technologies · Industries · Why Us · FAQ · **"Get a Free Quote"** CTA pill
+### Navigation Links Order (July 2026)
+Home · About · **Services (dropdown)** · Portfolio · Technologies · Industries · **Pricing** · Why Us · **Blog** · FAQ · **"Get a Free Quote"** CTA pill
 
-**Services Dropdown Groups:**
-- AI & Technology: Artificial Intelligence, Machine Learning, Custom Software, Web Applications, Mobile Apps, Cloud Solutions, Data Analytics
+**Services Dropdown Groups (updated July 2026):**
+- AI & Technology: AI/ML Solutions → `ai-ml-solutions.html` | Software Development → `software-development.html` | Mobile App Development → `mobile-app-development.html` | Maintenance & Support → `maintenance-support.html`
 - Industry Solutions: Medical Domain → `medical-services.html` | RFID Attendance → `attendance-solutions.html`
 
-**Nav changes (June 2026):** Standalone "Attendance" link removed from top level; Services link is now a grouped dropdown (desktop: CSS hover; mobile: JS `.dd-open` class toggle + `max-height` animation). Medical IT hero chip added to hero section.
+**Nav font/gap on service pages**: `font-size: 12.5px`, `gap: 1px`, hamburger breakpoint `900px` (wider than index.html's `768px`) to accommodate 11 items.
 
 ---
 
@@ -487,6 +498,28 @@ Live at https://www.supraorigin.com
 ---
 
 ## Planned Features & Improvements (Backlog)
+
+### Completed (July 2026)
+- [x] Create `ai-ml-solutions.html` — full AI/ML service page (hero, 8 features, 6-step process, 10 tech cells, 4 FAQs)
+- [x] Create `software-development.html` — full software dev service page
+- [x] Create `mobile-app-development.html` — full mobile dev service page
+- [x] Create `maintenance-support.html` — Maintenance & Support page (3 tiered plans: Basic/Standard/Premium with SLAs; supports any vendor)
+- [x] Create `portfolio.html` — 6 project cards with filter tabs; all labelled honestly (Sample/Concept Build)
+- [x] Create `pricing.html` — 3 engagement models (Fixed Price / Hourly T&M / Dedicated Team), process steps, 4 FAQs
+- [x] Create `blog/index.html` — blog listing page (3 cards)
+- [x] Create `blog/hire-ai-developers-india.html` — 800+ word article
+- [x] Create `blog/ai-automation-small-business-2025.html` — 800+ word article
+- [x] Create `blog/rfid-attendance-guide.html` — 800+ word article with comparison table
+- [x] Fix all 7 "Learn More" `<div class="svc-link">` on homepage service cards → `<a href="...">` pointing to correct service pages
+- [x] Add service card 10 (Maintenance & Support) to homepage services grid
+- [x] Update homepage nav: add Portfolio, Pricing, Blog; update Services dropdown to link to actual service pages
+- [x] Fix Insights section blog card links → actual blog pages
+- [x] Fix contact CTA copy: "We are a new AI company..." → "We work closely with every client..."
+- [x] Add portfolio teaser section to homepage (3 project cards, before FAQ)
+- [x] Add pricing teaser section to homepage (3 engagement model cards, before FAQ)
+- [x] Update homepage footer links (Services column → actual service pages; Company column → Portfolio/Pricing/Blog)
+- [x] Update `sitemap.xml` — now 13 URLs (added all new pages)
+- [x] Fix Services nav dropdown "stuck open" bug across all 12 pages — replaced CSS `:hover` with `.dd-open` class, removed `window.innerWidth` condition from onclick, added click-outside-to-close JS handler (`index.html`, `ai-ml-solutions.html`, `software-development.html`, `mobile-app-development.html`, `maintenance-support.html`, `medical-services.html`, `attendance-solutions.html`, `portfolio.html`, `pricing.html`, `blog/index.html`, `blog/hire-ai-developers-india.html`, `blog/ai-automation-small-business-2025.html`, `blog/rfid-attendance-guide.html`)
 
 ### Completed (June 2026)
 - [x] Fix GA4 ID in `attendance-solutions.html`
