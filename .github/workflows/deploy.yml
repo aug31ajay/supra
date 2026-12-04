@@ -21,10 +21,8 @@ jobs:
             set -e
             cd /home/pndmddgq/repositories/supraorigin
             git pull origin main
-            mkdir -p /home/pndmddgq/public_html/Images/clients
             cp -R * /home/pndmddgq/public_html/
-            cp -R Images/clients/. /home/pndmddgq/public_html/Images/clients/
-            test -s /home/pndmddgq/public_html/Images/clients/texas-land-cruisers.png
+            test -s /home/pndmddgq/public_html/client-screenshots/texas-land-cruisers.png
             rm -f /home/pndmddgq/public_html/.cpanel.yml
             rm -f /home/pndmddgq/public_html/README.md
             rm -rf /home/pndmddgq/public_html/feature/
